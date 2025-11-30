@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TecnoShop</title>
+
+<!-- Fuente -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --primary:#0b63b7;     /* azul principal */
+    --accent:#23c16b;      /* verde acento */
+    --dark:#0a1220;
+    --muted:#6b7280;
+    --card:#ffffff;
+    --bg:#f6f9fc;
+  }
+
+  /* Reset / base */
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:"Poppins",system-ui,Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:var(--dark);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* HEADER */
+  header.site-header{
+    background: linear-gradient(90deg,var(--primary), #1b78d1);
+    color:white;
+    padding:20px 28px;
+    box-shadow:0 6px 18px rgba(7,40,80,0.12);
+    position:sticky;
+    top:0;
+    z-index:100;
+  }
+
+  .header-inner{
+    max-width:1200px;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+  }
+
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:18px;
+  }
+
+  .brand h1{
+    margin:0;
+    font-size:28px;
+    font-weight:700;
+    letter-spacing:0.4px;
+  }
+
+  /* Logo SVG container at right */
+  .logo-svg{
+    width:72px;
+    height:72px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  /* NAV */
+  nav.main-nav{
+    margin-top:10px;
+    display:flex;
+    justify-content:center;
+    gap:24px;
+    padding:10px 0 0 0;
+  }
+  nav.main-nav a{
+    color:rgba(255,255,255,0.95);
+    text-decoration:none;
+    font-weight:600;
+    padding:8px 12px;
+    border-radius:8px;
+    transition:background .18s, transform .18s;
+  }
+  nav.main-nav a:hover{ background: rgba(255,255,255,0.06); transform:translateY(-2px) }
+
+  /* HERO: left text, right phone */
+  .hero{
+    max-width:1200px;
+    margin:28px auto;
+    display:grid;
+    grid-template-columns: 1fr 460px;
+    gap:28px;
+    align-items:center;
+    padding:0 20px;
+  }
+
+  .hero-card{
+    background: linear-gradient(180deg, rgba(11,99,183,0.95), rgba(10,86,170,0.96));
+    color:white;
+    padding:42px 36px;
+    border-radius:18px;
+    box-shadow:0 10px 30px rgba(10,60,120,0.15);
+  }
+
+  .hero-card h2{
+    margin:0 0 10px 0;
+    font-size:44px;
+    line-height:1.02;
+    font-weight:700;
+  }
+  .hero-card p{ margin:0 0 22px 0; font-size:18px; color:rgba(255,255,255,0.95) }
+
+  .cta-btn{
+    display:inline-block;
+    background:white;
+    color:var(--primary);
+    padding:12px 18px;
+    border-radius:999px;
+    font-weight:700;
+    text-decoration:none;
+    box-shadow:0 6px 18px rgba(11,99,183,0.18);
+    transition:transform .18s, box-shadow .18s;
+  }
+  .cta-btn:hover{ transform:translateY(-3px); box-shadow:0 10px 28px rgba(11,99,183,0.26) }
+
+  /* Right side phone preview */
+  .hero-visual{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+  }
+  .phone-mock{
+    width:360px;
+    height:420px;
+    border-radius:28px;
+    overflow:hidden;
+    box-shadow: 0 18px 40px rgba(12,40,80,0.18);
+    border:10px solid rgba(255,255,255,0.06);
+    background:#000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .phone-mock img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+
+  /* SECTION TITLES */
+  .section{
+    max-width:1200px;
+    margin:26px auto;
+    padding:0 20px;
+  }
+  .section .section-title{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:18px;
+  }
+  .section .section-title h3{ margin:0; font-size:24px }
+
+  /* PRODUCTS GRID */
+  .products-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:18px;
+  }
+  .card{
+    background:var(--card);
+    border-radius:14px;
+    padding:14px;
+    box-shadow:0 8px 20px rgba(12,40,80,0.06);
+    text-align:center;
+    transition: transform .18s, box-shadow .18s;
+  }
+  .card:hover{ transform:translateY(-6px); box-shadow:0 14px 28px rgba(12,40,80,0.10) }
+
+  .card img{ width:100%; height:200px; object-fit:cover; border-radius:10px; margin-bottom:12px }
+  .card h4{ margin:6px 0 4px 0; font-size:18px }
+  .card p{ margin:0 0 12px 0; color:var(--muted); font-size:14px }
+  .price{ font-weight:700; color:var(--primary); margin-bottom:8px; display:block }
+
+  .card .buy-btn{
+    display:inline-block;
+    padding:10px 16px;
+    border-radius:10px;
+    background:var(--primary);
+    color:white;
+    text-decoration:none;
+    font-weight:700;
+    transition:transform .15s;
+  }
+  .card .buy-btn:hover{ transform:translateY(-3px) }
+
+  /* OFFERS */
+  .offers-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:16px; margin-top:8px }
+  .offer{
+    background:linear-gradient(180deg,#fff,#fbfdff);
+    border-radius:12px;
+    padding:12px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(12,40,80,0.04);
+  }
+  .badge{ display:inline-block; background:#ff5a5a; color:white; padding:6px 10px; border-radius:8px; font-weight:700; margin-bottom:8px }
+
+  /* FOOTER */
+  footer.site-footer{
+    margin-top:36px;
+    background:linear-gradient(90deg,var(--primary), #1b78d1);
+    color:white;
+    padding:24px 20px;
+    text-align:center;
+    border-top-left-radius:8px;
+    border-top-right-radius:8px;
+  }
+
+  /* UTILIDADES / RESPONSIVE */
+  @media (max-width:1000px){
+    .hero{ grid-template-columns: 1fr 320px; gap:18px }
+    .products-grid, .offers-grid{ grid-template-columns: repeat(2,1fr) }
+  }
+  @media (max-width:740px){
+    nav.main-nav{ display:none } /* simplificar nav en móvil */
+    .header-inner{ flex-direction:column; gap:8px; align-items:flex-start }
+    .hero{ grid-template-columns:1fr; padding:0 12px }
+    .hero-visual{ order:-1; margin-bottom:18px }
+    .products-grid, .offers-grid{ grid-template-columns: 1fr }
+    .brand{ width:100%; justify-content:space-between }
+  }
+
+  /* small helpers */
+  .muted{ color:var(--muted); font-size:14px }
+</style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div>
+          <h1>TecnoShop</h1>
+          <div class="muted" style="font-size:13px">Innovación al alcance de tu mano</div>
+        </div>
+      </div>
+
+      <!-- Logo SVG a la derecha -->
+      <div class="logo-svg" aria-hidden="true" title="TecnoShop logo">
+        <!-- Logo: smartphone + flecha de crecimiento (verde/azul) -->
+        <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo TecnoShop">
+          <rect x="6" y="6" width="60" height="60" rx="12" fill="white" opacity="0.04"/>
+          <!-- smartphone shape -->
+          <rect x="16" y="12" width="40" height="48" rx="6" fill="#0d47a1"/>
+          <rect x="20.5" y="16" width="31" height="40" rx="4" fill="#23c16b"/>
+          <circle cx="36" cy="48" r="2.6" fill="#063c73"/>
+          <!-- arrow -->
+          <path d="M24 36 L36 24 L46 32" stroke="#063c73" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M42 21 L46 25 L42 29" fill="#063c73"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Primary nav (desktop) -->
+    <nav class="main-nav" role="navigation" aria-label="Main navigation">
+      <a href="#inicio">Inicio</a>
+      <a href="#productos">Productos</a>
+      <a href="#ofertas">Ofertas</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-card">
+        <h2>Bienvenido a TecnoShop</h2>
+        <p>Encuentra lo último en tecnología: smartphones, auriculares, accesorios y más. Calidad, garantía y los mejores precios.</p>
+        <a class="cta-btn" href="#productos">Ver productos</a>
+      </div>
+
+      <div class="hero-visual">
+        <div class="phone-mock" role="img" aria-label="Imagen de teléfono">
+          <!-- Phone image (puedes sustituir por la tuya local) -->
+          <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=2b0f6aa8d3f1f9c5f7f1c9e833dfa4b2" alt="Teléfono destacado">
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="productos" class="section">
+      <div class="section-title">
+        <h3>Productos destacados</h3>
+        <div class="muted">Selección recomendada</div>
+      </div>
+
+      <div class="products-grid">
+        <!-- Card 1 -->
+        <article class="card" aria-labelledby="p1-title">
+          <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=1a0f5b3f18b6c07ef1f6b9d8b6cb8d96" alt="Laptop Gamer">
+          <h4 id="p1-title">Laptop Gamer</h4>
+          <p>Rendimiento tope para juegos y creación de contenido.</p>
+          <span class="price">$1,299</span>
+          <a class="buy-btn" role="button" onclick="comprar('Laptop Gamer')">Comprar</a>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card" aria-labelledby="p2-title">
+          <img src="C:\Users\PILIMILI10\Pictures\auriculares.jpg" alt="Auriculares">
+          <h4 id="p2-title">Auriculares Pro</h4>
+          <p>Sonido envolvente, cancelación de ruido y comodidad total.</p>
+          <span class="price">$129</span>
+          <a class="buy-btn" role="button" onclick="comprar('Auriculares Pro')">Comprar</a>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card" aria-labelledby="p3-title">
+          <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=0f0f6f6a2d3f4c7d9d3e7b1b6123a5a4" alt="Smartphone Ultra">
+          <h4 id="p3-title">Smartphone Ultra</h4>
+          <p>Cámara profesional, batería amplia y pantalla brillante.</p>
+          <span class="price">$899</span>
+          <a class="buy-btn" role="button" onclick="comprar('Smartphone Ultra')">Comprar</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- OFFERS -->
+    <section id="ofertas" class="section">
+      <div class="section-title">
+        <h3>Ofertas especiales</h3>
+        <div class="muted">Descuentos por tiempo limitado</div>
+      </div>
+
+      <div class="offers-grid">
+        <div class="offer">
+          <div class="badge">-20%</div>
+          <img src="https://images.unsplash.com/photo-1518444025085-1b2b97b1b4f9?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=de3b9f9a9c7d8d2b733a6e1a2a6f3e2e" alt="Audífonos">
+          <h4>Audífonos Bluetooth</h4>
+          <p class="muted">Sonido claro y batería extendida.</p>
+        </div>
+
+        <div class="offer">
+          <div class="badge">-30%</div>
+          <img src="https://images.unsplash.com/photo-1523475496153-3d6cc2aee2c6?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=7d9f0b8c4d5e6f3a1b2c3d4e5f6a7b8c" alt="Smartwatch">
+          <h4>Smartwatch Pro</h4>
+          <p class="muted">Monitoreo de salud y notificaciones inteligentes.</p>
+        </div>
+
+        <div class="offer">
+          <div class="badge">-15%</div>
+          <img src="https://images.unsplash.com/photo-1526178619-9c0b0efb1a4f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=9f8c7b6a5d4e3c2b1a0e9f8d7c6b5a4a" alt="Altavoz">
+          <h4>Altavoz Portátil</h4>
+          <p class="muted">Gran potencia en un tamaño compacto.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section id="nosotros" class="section">
+      <div class="section-title"><h3>Sobre nosotros</h3></div>
+      <div style="background:white;padding:18px;border-radius:12px;box-shadow:0 8px 18px rgba(12,40,80,0.04)">
+        <p>En TecnoShop ayudamos a conectar personas con tecnología de calidad. Atención personalizada, envíos rápidos y garantía en todos nuestros productos.</p>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="section">
+      <div class="section-title"><h3>Contacto</h3></div>
+      <div style="background:white;padding:18px;border-radius:12px;box-shadow:0 8px 18px rgba(12,40,80,0.04)">
+        <p>📧 tecnoshop@example.com &nbsp; • &nbsp; 📞 +593 999 999 999</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    © 2025 TecnoShop • Todos los derechos reservados
+  </footer>
+
+  <!-- POPUP (JS crea y elimina) -->
+  <script>
+    function comprar(producto){
+      const overlay = document.createElement('div');
+      overlay.style.position='fixed';
+      overlay.style.top=0; overlay.style.left=0;
+      overlay.style.width='100%'; overlay.style.height='100%';
+      overlay.style.background='rgba(0,0,0,0.6)';
+      overlay.style.display='flex'; overlay.style.alignItems='center'; overlay.style.justifyContent='center';
+      overlay.style.zIndex=9999;
+
+      const box = document.createElement('div');
+      box.style.background='white';
+      box.style.padding='22px';
+      box.style.borderRadius='14px';
+      box.style.width='340px';
+      box.style.textAlign='center';
+      box.style.boxShadow='0 10px 30px rgba(7,40,80,0.18)';
+
+      box.innerHTML = `
+        <h3 style="margin:0 0 10px 0;color:${'var(--primary)'}">¡Gracias por tu compra!</h3>
+        <p style="margin:0 0 12px 0">Has seleccionado: <strong>\${producto}</strong></p>
+        <p style="margin:0 0 14px 0;color:#666;font-size:14px">Pronto nos pondremos en contacto contigo para confirmar detalles.</p>
+        <button id="closeBuy" style="background:#007bff;color:#fff;border:none;padding:10px 16px;border-radius:10px;cursor:pointer;font-weight:700">Cerrar</button>
+      `;
+
+      overlay.appendChild(box);
+      document.body.appendChild(overlay);
+
+      document.getElementById('closeBuy').onclick = function(){
+        overlay.remove();
+      };
+      overlay.onclick = function(e){
+        if(e.target === overlay) overlay.remove();
+      };
+    }
+
+    // Simple carousel fade
+    (function(){
+      const imgs = document.querySelectorAll('.carrusel img');
+      let idx = 0;
+      const total = imgs.length;
+      setInterval(()=>{
+        imgs[idx].style.opacity = 0;
+        idx = (idx+1)%total;
+        imgs[idx].style.opacity = 1;
+      }, 3500);
+    })();
+  </script>
+</body>
+</html>
